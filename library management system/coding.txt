@@ -1,0 +1,114 @@
+import java.util.Scanner;
+
+class Library {
+    String[] books = new String[100];
+    boolean[] issued = new boolean[100];
+    int count = 0;
+
+        void addBook(String bookName) {
+        books[count] = bookName;
+        issued[count] = false;
+        count++;
+        System.out.println("Book added successfully!");
+    }
+
+    
+    void viewBooks() {
+        if (count == 0) {
+            System.out.println("No books in library.");
+            return;
+        }
+
+        System.out.println("\nLibrary Books:");
+        for (int i = 0; i < count; i++) {
+            System.out.println((i + 1) + ". " + books[i] +
+                    (issued[i] ? " [Issued]" : " [Available]"));
+        }
+    }
+
+   
+    void issueBook(int index) {
+        if (index < 0 || index >= count) {
+            System.out.println("Invalid book number.");
+            return;
+        }
+
+        if (issued[index]) {
+            System.out.println("Book already issued.");
+        } else {
+            issued[index] = true;
+            System.out.println("Book issued successfully!");
+        }
+    }
+
+      void returnBook(int index) {
+        if (index < 0 || index >= count) {
+            System.out.println("Invalid book number.");
+            return;
+        }
+
+        if (!issued[index]) {
+            System.out.println("Book was not issued.");
+        } else {
+            issued[index] = false;
+            System.out.println("Book returned successfully!");
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Library lib = new Library();
+
+        int choice;
+
+        do {
+            System.out.println("\n===== Library Management System =====");
+            System.out.println("1. Add Book");
+            System.out.println("2. View Books");
+            System.out.println("3. Issue Book");
+            System.out.println("4. Return Book");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+
+            choice = sc.nextInt();
+            sc.nextLine(); 
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter book name: ");
+                    String name = sc.nextLine();
+                    lib.addBook(name);
+                    break;
+
+                case 2:
+                    lib.viewBooks();
+                    break;
+
+                case 3:
+                    lib.viewBooks();
+                    System.out.print("Enter book number to issue: ");
+                    int issueIndex = sc.nextInt();
+                    lib.issueBook(issueIndex - 1);
+                    break;
+
+                case 4:
+                    lib.viewBooks();
+                    System.out.print("Enter book number to return: ");
+                    int returnIndex = sc.nextInt();
+                    lib.returnBook(returnIndex - 1);
+                    break;
+
+                case 5:
+                    System.out.println("Exiting program...");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice.");
+            }
+
+        } while (choice != 5);
+
+        sc.close();
+    }
+}
